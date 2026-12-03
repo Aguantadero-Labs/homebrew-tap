@@ -17,7 +17,7 @@ cask "manija" do
   # The app updates itself with Sparkle, so `brew upgrade` leaves it alone
   # unless asked with --greedy or --greedy-auto-updates.
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Manija.app"
 
@@ -25,9 +25,8 @@ cask "manija" do
   # quarantined copy until it is allowed in System Settings. This is the same
   # trust as the project's own installer script, which downloads with curl and
   # so never quarantines: you are trusting the release on GitHub.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Manija.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Manija.app"]
   end
 
   # No `uninstall quit:`. Manija is a terminal, and brew is often run inside
