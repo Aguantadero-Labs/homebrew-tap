@@ -13,13 +13,13 @@ That taps this repository and installs the latest release from
 
 ## Updates
 
-Manija updates itself, with Sparkle, from the same releases. The cask says so
-(`auto_updates true`), so `brew outdated` and `brew upgrade` leave it to the
-app. To have Homebrew update it anyway:
+Manija updates itself, with Sparkle, from the same releases, and Homebrew
+knows it (`auto_updates true` in the cask). So the two do not fight:
 
-```sh
-brew upgrade --greedy-auto-updates manija   # or --greedy
-```
+- When Sparkle has already updated the app, `brew outdated` does not list it,
+  and `brew upgrade` records the new version without installing it again.
+- When the app is older than the cask, as when its own checks are turned off
+  in Settings, `brew upgrade` updates it like any other cask.
 
 To see what the latest release is, from the feed the app itself reads:
 

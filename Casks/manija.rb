@@ -14,8 +14,9 @@ cask "manija" do
     strategy :sparkle, &:short_version
   end
 
-  # The app updates itself with Sparkle, so `brew upgrade` leaves it alone
-  # unless asked with --greedy or --greedy-auto-updates.
+  # The app updates itself with Sparkle. Homebrew then reads the version in the
+  # installed app: it replaces the app only when that is older than this cask,
+  # and when Sparkle got there first it records the new version and leaves it.
   auto_updates true
   depends_on macos: :sonoma
 
