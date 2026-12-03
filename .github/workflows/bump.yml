@@ -1,0 +1,38 @@
+# Keeps Casks/manija.rb on Manija's latest release. It looks every hour, and
+# can be run by hand (Actions > Bump > Run workflow, or
+# `gh workflow run bump.yml -R Aguantadero-Labs/homebrew-tap`) right after a
+# release, so as not to wait.
+#
+# GitHub turns off a scheduled workflow after 60 days without activity in the
+# repository. If that happens, `gh workflow enable bump.yml -R
+# Aguantadero-Labs/homebrew-tap` turns it back on.
+name: Bump
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: github.repository == 'Aguantadero-Labs/homebrew-tap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Point the cask at the latest release
+        run: scripts/bump.sh
+      - name: Commit and push
+        run: |
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/manija.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "manija $version"
+          git push

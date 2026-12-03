@@ -1,0 +1,46 @@
+cask "manija" do
+  # Both lines are written by scripts/bump.sh, from the latest release.
+  version "0.1.1-alpha"
+  sha256 "c147c6e0620275512bfa9ac788d107d3bc730ae30abcb69e9e9d1cfa046e4beb"
+
+  url "https://github.com/Aguantadero-Labs/manija/releases/download/v#{version}/Manija-#{version}.zip"
+  name "Manija"
+  desc "Terminal and agent manager"
+  homepage "https://manija.sh/"
+
+  # The feed the app's own updater reads, signed with the project's key.
+  livecheck do
+    url "https://github.com/Aguantadero-Labs/manija/releases/latest/download/appcast.xml"
+    strategy :sparkle, &:short_version
+  end
+
+  # The app updates itself with Sparkle, so `brew upgrade` leaves it alone
+  # unless asked with --greedy or --greedy-auto-updates.
+  auto_updates true
+  depends_on macos: ">= :sonoma"
+
+  app "Manija.app"
+
+  # Manija is signed ad hoc and not notarized, so macOS would refuse to open a
+  # quarantined copy until it is allowed in System Settings. This is the same
+  # trust as the project's own installer script, which downloads with curl and
+  # so never quarantines: you are trusting the release on GitHub.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Manija.app"]
+  end
+
+  # No `uninstall quit:`. Manija is a terminal, and brew is often run inside
+  # it: quitting it would close the terminal doing the upgrade.
+
+  zap trash: [
+    "~/Library/Application Support/Manija",
+    "~/Library/Caches/dev.manija.app",
+    "~/Library/Caches/dev.manija.app.sparkle",
+    "~/Library/HTTPStorages/dev.manija.app",
+    "~/Library/HTTPStorages/dev.manija.app.binarycookies",
+    "~/Library/Preferences/dev.manija.app.plist",
+    "~/Library/Saved Application State/dev.manija.app.savedState",
+    "~/Library/WebKit/dev.manija.app",
+  ]
+end
