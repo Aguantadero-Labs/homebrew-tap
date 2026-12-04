@@ -1,7 +1,7 @@
 cask "manija" do
   # Both lines are written by scripts/bump.sh, from the latest release.
-  version "0.1.2-alpha"
-  sha256 "32f84cfd62419d2d88e14ff3216ec9eb776bf894f3e98fda668390e75bbe4c5d"
+  version "0.1.3-alpha"
+  sha256 "ee249d11fa68f6cdb7b35da696b2e6513abb68aebc595d944e929957c98fabdc"
 
   url "https://github.com/Aguantadero-Labs/manija/releases/download/v#{version}/Manija-#{version}.zip"
   name "Manija"
