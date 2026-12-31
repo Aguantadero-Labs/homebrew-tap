@@ -25,7 +25,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      # By commit, not by tag: a tag can be moved to other code, and this
+      # job can write the cask. The comment says which release it is.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Point the cask at the latest release
         run: scripts/bump.sh
       - name: Commit and push
