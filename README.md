@@ -48,5 +48,11 @@ its `SHA256SUMS`, writes the version and the digest into
 follows the latest release down as well as up: a release that is taken back
 stops being the latest, and the cask goes back to the one before it.
 
+A version's digest is written once. If the latest release's zip no longer
+matches the digest the cask has for that same version, the run fails and the
+cask stays as it was, so Homebrew goes on refusing the changed zip: a
+release's files are never replaced, and one that was is to be looked at, not
+followed.
+
 After a release, `gh workflow run bump.yml -R Aguantadero-Labs/homebrew-tap`
 brings the cask up at once.
